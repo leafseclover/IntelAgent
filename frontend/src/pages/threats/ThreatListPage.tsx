@@ -34,6 +34,7 @@ export const ThreatListPage: React.FC = () => {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [tags, setTags] = useState<TagType[]>([])
   const [tagModalOpen, setTagModalOpen] = useState(false)
+  const [selectedTagIds, setSelectedTagIds] = useState<string[]>([])
 
   const fetchData = useCallback(async () => {
     setLoading(true)
@@ -157,7 +158,7 @@ export const ThreatListPage: React.FC = () => {
           <Button danger icon={<DeleteOutlined />} onClick={handleBatchDelete}>
             批量删除 ({selectedIds.length})
           </Button>
-          <Button onClick={() => setTagModalOpen(true)}>
+          <Button onClick={() => { setTagModalOpen(true); setSelectedTagIds([]) }}>
             批量修改标签 ({selectedIds.length})
           </Button>
         </Space>
@@ -186,12 +187,29 @@ export const ThreatListPage: React.FC = () => {
         open={tagModalOpen}
         onCancel={() => setTagModalOpen(false)}
         onOk={async () => {
-          // This would need tag selection state
-          setTagModalOpen(false)
+          if (selectedTagIds.length === 0) {
+            message.warning('请选择标签')
+            return
+          }
+          try {
+            await threatsApi.batchTag(selectedIds, selectedTagIds)
+            message.success('标签已更新')
+            setTagModalOpen(false)
+            setSelectedIds([])
+            fetchData()
+          } catch {
+            message.error('标签更新失败')
+          }
         }}
       >
         <Form.Item label="选择标签">
-          <Select mode="multiple" placeholder="请选择标签" options={tags.map(t => ({ label: t.name, value: t.id }))} />
+          <Select
+            mode="multiple"
+            placeholder="请选择标签"
+            value={selectedTagIds}
+            onChange={setSelectedTagIds}
+            options={tags.map(t => ({ label: t.name, value: t.id }))}
+          />
         </Form.Item>
       </Modal>
     </Card>

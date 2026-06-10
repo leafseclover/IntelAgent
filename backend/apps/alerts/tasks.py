@@ -54,6 +54,7 @@ def _match_conditions(conditions, threat):
 
 def _create_notifications(rule, alert):
     """Create notifications for users with roles specified in the rule."""
+    from .models import Notification
     roles = rule.notify_roles.all()
     if not roles:
         return

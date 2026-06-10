@@ -44,6 +44,7 @@ const App: React.FC = () => {
               <Route path="threats" element={<ThreatListPage />} />
               <Route path="threats/new" element={<ThreatDetailPage />} />
               <Route path="threats/:id" element={<ThreatDetailPage />} />
+              <Route path="threats/:id/edit" element={<ThreatDetailPage />} />
               <Route path="alerts" element={<AlertListPage />} />
               <Route path="alert-rules" element={<AlertRulePage />} />
               <Route path="collector" element={<ImportPage />} />

@@ -1,6 +1,6 @@
 /** Application header with theme toggle, notifications, and user menu. */
 import React, { useEffect, useState } from 'react'
-import { Layout, Button, Badge, Dropdown, Avatar, Space, Popover, List, Tag as AntTag } from 'antd'
+import { Layout, Button, Badge, Dropdown, Avatar, Space, Popover, List, Tag as AntTag, message } from 'antd'
 import {
   SunOutlined,
   MoonOutlined,
@@ -120,7 +120,7 @@ export const AppHeader: React.FC = () => {
             items: userMenuItems,
             onClick: ({ key }) => {
               if (key === 'logout') handleLogout()
-              if (key === 'password') navigate('/profile')
+              if (key === 'password') message.info('修改密码功能即将开放')
             },
           }}
         >

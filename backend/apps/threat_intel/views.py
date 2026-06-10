@@ -98,18 +98,16 @@ class ThreatIntelViewSet(viewsets.ModelViewSet):
 
     # ─── Relations ───────────────────────────────────────────────────
 
-    @action(detail=True, methods=["get"])
+    @action(detail=True, methods=["get", "post"])
     def relations(self, request, pk=None):
         threat = self.get_object()
-        relations = ThreatIntelRelation.objects.filter(
-            Q(source_intel=threat) | Q(target_intel=threat)
-        )
-        serializer = ThreatIntelRelationSerializer(relations, many=True)
-        return Response({"success": True, "data": serializer.data, "message": None, "meta": None})
-
-    @action(detail=True, methods=["post"])
-    def relations(self, request, pk=None):
-        threat = self.get_object()
+        if request.method == "GET":
+            relations = ThreatIntelRelation.objects.filter(
+                Q(source_intel=threat) | Q(target_intel=threat)
+            )
+            serializer = ThreatIntelRelationSerializer(relations, many=True)
+            return Response({"success": True, "data": serializer.data, "message": None, "meta": None})
+        # POST
         serializer = ThreatIntelRelationSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
