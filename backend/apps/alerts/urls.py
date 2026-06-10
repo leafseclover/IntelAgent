@@ -1,0 +1,9 @@
+"""Alert URL patterns."""
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import AlertViewSet
+
+router = DefaultRouter()
+router.register("", AlertViewSet, basename="alerts")
+
+urlpatterns = [path("", include(router.urls))]
